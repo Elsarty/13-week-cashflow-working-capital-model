@@ -1,0 +1,38 @@
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+
+# Paid deliverables & raw buyer assets (NEVER commit to public repo)
+*.xlsx
+*.xlsm
+*.xls
+*.zip
+*.pdf
+release/Gumroad_Deliverable*
+release/13_Week_Cash_Flow_Model_Pack*
+release/Quick_Start_Guide*
+release/*.png
+
+# Model generator & local build/QA outputs (keep proprietary model code private)
+build_model.py
+qa_and_export.py
+excel_templates_market_scrape.csv
+output/
+
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+~$*

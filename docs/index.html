@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>13-Week Cash Flow &amp; Working Capital Model | Institutional Excel Template</title>
+  <meta name="description" content="Audit-verified 7-tab 13-Week Direct Cash Flow Forecast &amp; Working Capital (DSO/DIO/DPO/CCC) Excel model with zero-circularity automated revolver, Actual vs. Forecast tracker, and USD Cash Unlock Simulator. 100% unlocked, zero VBA." />
+  <meta property="og:title" content="13-Week Cash Flow &amp; Working Capital Model | Institutional Excel Template" />
+  <meta property="og:description" content="7 unlocked Excel tabs, 0 formula errors across 3,879 audited cells, automated zero-circularity revolver, and Standard + Countback CCC." />
+  <meta property="og:image" content="images/cover_1280x720.png" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --navy-dark: #0B192C;
+      --navy: #1B365D;
+      --navy-mid: #244676;
+      --slate-bg: #F4F7FA;
+      --slate-border: #CBD5E1;
+      --slate-soft: #E8EEF5;
+      --text-main: #142136;
+      --text-muted: #475569;
+      --emerald: #10B981;
+      --emerald-dark: #065F46;
+      --emerald-bg: #D1FAE5;
+      --gold: #E5A82E;
+      --breach-bg: #FEE2E2;
+      --breach-text: #991B1B;
+      --white: #FFFFFF;
+      --radius: 10px;
+      --shadow-sm: 0 2px 8px rgba(11, 25, 44, 0.06);
+      --shadow-lg: 0 18px 42px rgba(11, 25, 44, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--gold), #c78816);
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #CBD5E1;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      border-radius: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: #052E22;
+      padding: 13px 24px;
+      font-size: 0.98rem;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28);
+    }
+    .btn-primary:hover {
+      background: #14cf91;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.36);
+    }
+    .btn-nav {
+      background: var(--gold);
+      color: var(--navy-dark);
+      padding: 8px 16px;
+      font-size: 0.86rem;
+    }
+    .btn-nav:hover { background: #f3ba44; }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.24);
+      padding: 13px 22px;
+      font-size: 0.95rem;
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(155deg, #091526 0%, #152E52 60%, #1B3B68 100%);
+      color: var(--white);
+      padding: 64px 0 74px;
+      border-top: 3px solid var(--gold);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(229, 168, 46, 0.12);
+      border: 1px solid rgba(229, 168, 46, 0.55);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      color: #C7DAEE;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+    .hero-checks {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+      color: #E2ECF7;
+    }
+    .hero-checks li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .hero-note {
+      font-size: 0.82rem;
+      color: #9CB6D4;
+    }
+    .hero-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(3, 10, 22, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: zoom-in;
+    }
+
+    /* Audit Proof Strip */
+    .proof-strip {
+      background: var(--slate-bg);
+      border-bottom: 1px solid var(--slate-border);
+      padding: 28px 0;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .proof-card {
+      background: var(--white);
+      border: 1px solid var(--slate-border);
+      border-top: 3px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .proof-card.accent { border-top-color: var(--emerald); }
+    .proof-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.15;
+    }
+    .proof-lbl {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+    .proof-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    section.alt { background: var(--slate-bg); border-top: 1px solid var(--slate-border); border-bottom: 1px solid var(--slate-border); }
+    .sec-head {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+    .sec-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy-mid);
+      margin-bottom: 6px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+      color: var(--navy-dark);
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .sec-head p { color: var(--text-muted); font-size: 0.98rem; }
+
+    /* Interactive Gallery */
+    .gallery-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .gtab {
+      background: var(--white);
+      border: 1px solid var(--slate-border);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .gtab:hover { border-color: var(--navy); color: var(--navy); }
+    .gtab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+    .gallery-stage {
+      background: var(--white);
+      border: 1px solid var(--slate-border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      cursor: zoom-in;
+    }
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .gthumb {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--slate-border);
+      cursor: pointer;
+      opacity: 0.78;
+      transition: all 0.15s ease;
+      background: var(--white);
+    }
+    .gthumb:hover { opacity: 1; border-color: var(--navy-mid); }
+    .gthumb.active { opacity: 1; border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22); }
+    .gthumb-cap {
+      padding: 6px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background: var(--slate-soft);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--slate-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--navy);
+      color: var(--white);
+      text-align: left;
+      padding: 12px 15px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      letter-spacing: 0.02em;
+    }
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    tbody tr:last-child td { border-bottom: none; }
+    .tab-pill {
+      display: inline-block;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--slate-soft);
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .badge-ok {
+      display: inline-block;
+      background: var(--emerald-bg);
+      color: var(--emerald-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-breach {
+      display: inline-block;
+      background: var(--breach-bg);
+      color: var(--breach-text);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Two-column spec & bundle cards */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--slate-border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-card h3 {
+      color: var(--navy-dark);
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--slate-soft);
+    }
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+    .spec-list li strong { color: var(--navy-dark); }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--slate-border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-item h3 {
+      font-size: 0.98rem;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+    .faq-item p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    /* Bottom CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: var(--white);
+      border-radius: 14px;
+      padding: 46px 36px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+    }
+    .cta-banner h2 { font-size: 1.9rem; margin-bottom: 10px; }
+    .cta-banner p { color: #CBDCEB; max-width: 640px; margin: 0 auto 24px; }
+    .cta-banner .cta-row { justify-content: center; margin-bottom: 10px; }
+
+    footer {
+      background: #091322;
+      color: #94A3B8;
+      padding: 28px 0;
+      font-size: 0.83rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 14, 28, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lb-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .split-grid, .faq-grid { grid-template-columns: 1fr; }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-thumbs { grid-template-columns: repeat(3, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .proof-grid, .hero-checks { grid-template-columns: 1fr; }
+      .gallery-thumbs { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">13W</span>
+        <span>13-Week Cash Flow &amp; Working Capital Model</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#gallery">Visual Preview</a>
+        <a href="#architecture">7-Tab Architecture</a>
+        <a href="#audit">Audit &amp; Stress Tests</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-nav" href="https://bassemelsarty.gumroad.com/l/13-week-cash-flow-working-capital-model" target="_blank" rel="noopener noreferrer">
+        Get Template — $49
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Institutional Excel Template &bull; 100% Unlocked &bull; Zero VBA</div>
+          <h1>13-Week Cash Flow &amp; Working Capital Model</h1>
+          <p class="hero-sub">
+            Audit-verified 7-tab direct liquidity forecast engineered for CFOs, FP&amp;A teams, controllers, and SME founders. Unifies 13-week direct cash flows, a zero-circularity automated revolver, Actual vs. Forecast variance tracking, and Standard + Countback DSO/DIO/DPO Cash Conversion Cycle analytics.
+          </p>
+          <ul class="hero-checks">
+            <li>7 Unlocked Native .xlsx Tabs</li>
+            <li>Zero Macros / Zero Circularity</li>
+            <li>Excel 2016–2024 &amp; macOS Ready</li>
+            <li>Includes 2-Page Quick Start PDF</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://bassemelsarty.gumroad.com/l/13-week-cash-flow-working-capital-model" target="_blank" rel="noopener noreferrer">
+              Buy Instant Download on Gumroad ($49 USD) &rarr;
+            </a>
+            <a class="btn btn-outline" href="#gallery">
+              Explore 5 Interactive Previews
+            </a>
+          </div>
+          <p class="hero-note">Instant digital bundle delivered via Gumroad: verified <code>.xlsx</code> workbook + 2-page <code>Quick_Start_Guide.pdf</code>. Also submitted to Eloquens (Best Practice #16640 — awaiting editorial validation).</p>
+        </div>
+
+        <div class="hero-card" onclick="openLightbox('images/cover_1280x720.png')" title="Click to inspect full resolution">
+          <img src="images/cover_1280x720.png" alt="13-Week Cash Flow and Working Capital Model Cover Preview" width="1280" height="720" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit Proof Strip -->
+    <div class="proof-strip">
+      <div class="container proof-grid">
+        <div class="proof-card accent">
+          <div class="proof-val">0 / 3,879</div>
+          <div class="proof-lbl">Excel 2024 Formula Errors</div>
+          <div class="proof-sub">Full COM rebuild across all 7 tabs</div>
+        </div>
+        <div class="proof-card accent">
+          <div class="proof-val">43 / 43 = 0.00</div>
+          <div class="proof-lbl">Integrity Proof Checks</div>
+          <div class="proof-sub">0.000000 max deviation across 5 states</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-val">0 Circular</div>
+          <div class="proof-lbl">Automated Credit Revolver</div>
+          <div class="proof-sub">BoP Act/52 interest + auto cash sweep</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-val">$360,457</div>
+          <div class="proof-lbl">10-Day CCC Cash Unlock</div>
+          <div class="proof-sub">Standard + Countback DSO/DIO/DPO</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Gallery -->
+    <section id="gallery">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Interactive Preview Gallery</div>
+          <h2>Inspect Every Institutional Worksheet Before You Buy</h2>
+          <p>All visuals are captured directly from Microsoft Excel 2024 using the pre-loaded <strong>Apex Industrial Supply, LLC</strong> (~$6.2M B2B wholesale) case study. Click any preview to zoom.</p>
+        </div>
+
+        <div class="gallery-tabs" role="tablist" aria-label="Worksheet Previews">
+          <button class="gtab active" data-index="0" type="button">01. Executive Dashboard</button>
+          <button class="gtab" data-index="1" type="button">02. 13-Week Cash Flow</button>
+          <button class="gtab" data-index="2" type="button">03. Working Capital &amp; CCC</button>
+          <button class="gtab" data-index="3" type="button">04. Scenarios &amp; Drivers</button>
+          <button class="gtab" data-index="4" type="button">05. AR/AP/Debt &amp; Audit Proof</button>
+        </div>
+
+        <div class="gallery-stage" id="mainStage" onclick="openLightbox(currentSlideSrc())" title="Click to view full screen">
+          <img id="stageImg" src="images/gallery_01.png" alt="Executive Liquidity and Working Capital Dashboard Preview" width="1280" height="720" />
+        </div>
+
+        <div class="gallery-thumbs">
+          <div class="gthumb active" data-index="0">
+            <img src="images/gallery_01.png" alt="Slide 1 Thumbnail" width="1280" height="720" loading="lazy" />
+            <div class="gthumb-cap">01. Dashboard</div>
+          </div>
+          <div class="gthumb" data-index="1">
+            <img src="images/gallery_02.png" alt="Slide 2 Thumbnail" width="1280" height="720" loading="lazy" />
+            <div class="gthumb-cap">02. 13W Cash Flow</div>
+          </div>
+          <div class="gthumb" data-index="2">
+            <img src="images/gallery_03.png" alt="Slide 3 Thumbnail" width="1280" height="720" loading="lazy" />
+            <div class="gthumb-cap">03. Working Capital</div>
+          </div>
+          <div class="gthumb" data-index="3">
+            <img src="images/gallery_04.png" alt="Slide 4 Thumbnail" width="1280" height="720" loading="lazy" />
+            <div class="gthumb-cap">04. Scenarios</div>
+          </div>
+          <div class="gthumb" data-index="4">
+            <img src="images/gallery_05.png" alt="Slide 5 Thumbnail" width="1280" height="720" loading="lazy" />
+            <div class="gthumb-cap">05. AR/AP &amp; Audit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-Tab Architecture -->
+    <section id="architecture" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Modular Workbook Architecture</div>
+          <h2>7 Fully Unlocked, Print-Ready Worksheets</h2>
+          <p>Strict institutional color-coding throughout: <strong>Blue</strong> editable inputs, <strong>Black</strong> same-sheet formulas, and <strong>Green</strong> cross-sheet links—zero passwords, zero macros.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Worksheet Tab</th>
+                <th>Primary Owner</th>
+                <th>Core Functionality &amp; Linked Outputs</th>
+                <th>Print Setup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tab-pill">0_Guide</span></td>
+                <td>All Users</td>
+                <td>Color-coding legend, 5-step onboarding workflow, 7-tab architecture map, and technical treasury FAQ.</td>
+                <td>1-Page Landscape</td>
+              </tr>
+              <tr>
+                <td><span class="tab-pill">1_Executive_Dashboard</span></td>
+                <td>CFO / Board / Lender</td>
+                <td>6 dynamic KPI cards, automated Liquidity Status badge (<code>HEALTHY</code> / <code>BREACH</code>), 3 native Excel charts, and reconciled 13-week Cash Bridge.</td>
+                <td>1-Page Landscape</td>
+              </tr>
+              <tr>
+                <td><span class="tab-pill">2_Assumptions_Scenarios</span></td>
+                <td>CFO / FP&amp;A</td>
+                <td>1-click Scenario Selector (<code>1=Base</code>, <code>2=Upside</code>, <code>3=Downside</code>), cash buffer, credit limit, AR/AP collection splits, OpEx, CapEx &amp; Term Debt inputs.</td>
+                <td>1-Page Landscape</td>
+              </tr>
+              <tr>
+                <td><span class="tab-pill">3_13W_Cash_Flow</span></td>
+                <td>Controller / Treasury</td>
+                <td>Direct weekly receipts &amp; disbursements engine, zero-circularity Automated Revolver draw/cash-sweep block, liquidity cushion, and <code>0.00</code> weekly integrity proof.</td>
+                <td>Wide Landscape</td>
+              </tr>
+              <tr>
+                <td><span class="tab-pill">4_Actual_vs_Forecast</span></td>
+                <td>Controller / FP&amp;A</td>
+                <td>Live Actual/Forecast vs. Baseline Plan comparison ($ and % variances across all 13 weeks) plus dynamic <code>SUMIFS</code> completed-week scorecards.</td>
+                <td>Wide Landscape</td>
+              </tr>
+              <tr>
+                <td><span class="tab-pill">5_AR_AP_Debt_Schedules</span></td>
+                <td>AR / AP / Treasury</td>
+                <td>Weekly Accounts Receivable collections waterfall (Net 0/30/60/90 + opening aging), AP disbursements waterfall, Term Loan amortization &amp; Revolver roll-forward.</td>
+                <td>Wide Landscape</td>
+              </tr>
+              <tr>
+                <td><span class="tab-pill">6_Working_Capital_CCC</span></td>
+                <td>CFO / Operations</td>
+                <td>4-quarter Net Working Capital table, Standard vs. Countback DSO/DIO/DPO/CCC cohort exhaustion reconciliation, and 5/10/15-day USD Cash Unlock Simulator.</td>
+                <td>1-Page Landscape</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit & Stress-Test Results -->
+    <section id="audit">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Independent Excel 2024 Verification</div>
+          <h2>Stress-Tested Across 5 Liquidity States — Zero Formula Errors</h2>
+          <p>Every state below was rebuilt via <code>Excel.Application.CalculateFullRebuild()</code> across all 3,879 cells with zero formula errors, zero circular references, and <code>0.000000</code> maximum integrity deviation.</p>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Stress-Test State</th>
+                <th>Opening Cash</th>
+                <th>13W Ending Cash</th>
+                <th>Peak Revolver / $275K</th>
+                <th>Std / Countback CCC</th>
+                <th>Liquidity Status</th>
+                <th>Formula Errors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Base Case</strong> (Saved Default)</td>
+                <td>$185,000</td>
+                <td><strong>$151,896</strong></td>
+                <td>$37,285 (Swept to $0)</td>
+                <td>50.1d / 49.3d</td>
+                <td><span class="badge-ok">HEALTHY</span></td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td><strong>Upside Case</strong> (Scenario 2)</td>
+                <td>$185,000</td>
+                <td><strong>$288,918</strong></td>
+                <td>$37,285 (Swept Wk 3)</td>
+                <td>46.7d / 45.3d</td>
+                <td><span class="badge-ok">HEALTHY</span></td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td><strong>Downside Case</strong> (Scenario 3)</td>
+                <td>$185,000</td>
+                <td><strong>$150,000</strong></td>
+                <td>$235,522</td>
+                <td>59.1d / 59.9d</td>
+                <td><span class="badge-ok">HEALTHY</span></td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td><strong>Liquidity Crunch (Base)</strong></td>
+                <td>$25,000</td>
+                <td><strong>$150,000</strong></td>
+                <td>$197,546</td>
+                <td>50.1d / 49.3d</td>
+                <td><span class="badge-ok">HEALTHY</span></td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td><strong>Liquidity Crunch (Downside)</strong></td>
+                <td>$25,000</td>
+                <td><strong>$26,608</strong></td>
+                <td>$275,000 (Capped)</td>
+                <td>59.1d / 59.9d</td>
+                <td><span class="badge-breach">BREACH (Wks 10–13)</span></td>
+                <td>0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-grid">
+          <div class="info-card">
+            <h3>What You Receive on Gumroad ($49 USD)</h3>
+            <ul class="spec-list">
+              <li><strong>1. 13_Week_Cash_Flow_Working_Capital_Model.xlsx:</strong> Complete 7-tab unlocked institutional workbook pre-loaded with Apex Industrial Supply, LLC sample data.</li>
+              <li><strong>2. Quick_Start_Guide.pdf:</strong> Crisp 2-page visual onboarding manual covering tab architecture, blue-input rules, weekly roll-forward routine, and scenario stress testing.</li>
+              <li><strong>3. Commercial Single-Team License:</strong> Unlimited internal corporate, client advisory, and board/lender reporting use.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Technical Compatibility &amp; Standards</h3>
+            <ul class="spec-list">
+              <li><strong>Excel Compatibility:</strong> Excel 2016, 2019, 2021, 2024 &amp; Microsoft 365 (Windows and macOS).</li>
+              <li><strong>Standard Functions Only:</strong> Uses <code>SUM</code>, <code>SUMIFS</code>, <code>IF</code>, <code>MIN</code>, <code>MAX</code>, <code>INDEX</code>, <code>MATCH</code>, <code>CHOOSE</code>, <code>AVERAGE</code>, <code>ROUND</code>, <code>ABS</code>—no spill-array breakage.</li>
+              <li><strong>Protection &amp; Macros:</strong> 100% unlocked cells &amp; sheets, zero passwords, zero VBA/macros.</li>
+              <li><strong>Cash Unlock Benchmarks (Base):</strong> 5-day improvement unlocks <strong>$180,229</strong>; 10-day unlocks <strong>$360,457</strong>; 15-day unlocks <strong>$540,686</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Frequently Asked Questions</div>
+          <h2>Built for Immediate CFO &amp; Controller Adoption</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Are any worksheets or formulas locked or password-protected?</h3>
+            <p>Never. Every tab and every formula cell is 100% unlocked so your finance team can audit logic, insert rows inside SUM ranges, and tailor line items to your exact chart of accounts.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How does the automated revolver avoid circular references?</h3>
+            <p>Revolver interest is calculated strictly on the Beginning-of-Week drawn balance (Annual Rate / 52). You never have to enable Iterative Calculation, keeping recalculation fast and error-free.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why model both Standard and Countback Cash Conversion Cycle?</h3>
+            <p>Standard DSO/DIO/DPO averages can distort seasonal shifts. The Countback method exhausts ending AR, Inventory, and AP backward through monthly cohorts so CFOs and lenders see both views side by side.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How long does initial customization take for my company?</h3>
+            <p>Roughly 20 minutes using the bundled 2-page Quick Start Guide PDF: edit only the blue-font input cells on Tab 2 (entity, start date, buffer, credit line, OpEx) and Tab 5 (AR/AP aging and weekly sales).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Deploy Institutional Cash Flow Visibility Today</h2>
+          <p>Skip weeks of formula debugging and broken spreadsheets. Download the audit-verified 7-tab 13-Week Cash Flow &amp; Working Capital Model plus 2-page Quick Start Guide now.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://bassemelsarty.gumroad.com/l/13-week-cash-flow-working-capital-model" target="_blank" rel="noopener noreferrer">
+              Buy Instant Download on Gumroad — $49 USD &rarr;
+            </a>
+          </div>
+          <p class="hero-note">Also submitted to Eloquens (Best Practice #16640 — awaiting editorial validation).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>&copy; 2026 Bassem Elsarty &bull; Institutional Financial Modeling Suite</div>
+      <div>Preview showcase only &mdash; watermarked screenshots shown. Full <code>.xlsx</code> + PDF delivered exclusively via Gumroad &amp; Eloquens.</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Full resolution preview">
+    <button class="lb-close" type="button" onclick="closeLightbox(event)">Close &times;</button>
+    <img id="lightboxImg" src="images/cover_1280x720.png" alt="Full resolution slide preview" />
+  </div>
+
+  <script>
+    (function () {
+      var slides = [
+        { src: "images/gallery_01.png", alt: "Executive Liquidity and Working Capital Dashboard Preview" },
+        { src: "images/gallery_02.png", alt: "13-Week Direct Cash Flow and Auto-Revolver Engine Preview" },
+        { src: "images/gallery_03.png", alt: "Working Capital DSO DIO DPO CCC and Cash Unlock Simulator Preview" },
+        { src: "images/gallery_04.png", alt: "3-Scenario Stress Tests and Institutional Driver Panel Preview" },
+        { src: "images/gallery_05.png", alt: "AR AP Waterfalls Debt Schedules and Excel 2024 Audit Proof Preview" }
+      ];
+      var activeIdx = 0;
+      var stageImg = document.getElementById("stageImg");
+      var tabs = document.querySelectorAll(".gtab");
+      var thumbs = document.querySelectorAll(".gthumb");
+
+      function selectSlide(idx) {
+        activeIdx = idx;
+        stageImg.src = slides[idx].src;
+        stageImg.alt = slides[idx].alt;
+        tabs.forEach(function (t, i) { t.classList.toggle("active", i === idx); });
+        thumbs.forEach(function (th, i) { th.classList.toggle("active", i === idx); });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () { selectSlide(Number(t.getAttribute("data-index"))); });
+      });
+      thumbs.forEach(function (th) {
+        th.addEventListener("click", function () { selectSlide(Number(th.getAttribute("data-index"))); });
+      });
+
+      window.currentSlideSrc = function () { return slides[activeIdx].src; };
+      window.openLightbox = function (src) {
+        var lb = document.getElementById("lightbox");
+        var lbImg = document.getElementById("lightboxImg");
+        lbImg.src = src;
+        lb.classList.add("open");
+      };
+      window.closeLightbox = function (e) {
+        if (!e || e.target.id === "lightbox" || e.target.classList.contains("lb-close")) {
+          document.getElementById("lightbox").classList.remove("open");
+        }
+      };
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+      });
+    })();
+  </script>
+</body>
+</html>
