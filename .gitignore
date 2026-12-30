@@ -10,15 +10,17 @@
 *.xls
 *.zip
 *.pdf
-release/Gumroad_Deliverable*
-release/13_Week_Cash_Flow_Model_Pack*
-release/Quick_Start_Guide*
-release/*.png
+release/
+
+# Internal scripts, strategy, scrape & QA files
+scripts/
+*.csv
+QA_REPORT.md
+qa_metrics.json
 
 # Model generator & local build/QA outputs (keep proprietary model code private)
 build_model.py
 qa_and_export.py
-excel_templates_market_scrape.csv
 output/
 
 # Python & virtual environments
